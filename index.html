@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Cyber Shop - Upgrade Your Digital Existence</title>
+    <style>
+        :root {
+            --gradient-cyan: linear-gradient(to right, #06b6d4, #0ea5e9, #8b5cf6);
+            --gradient-purple: linear-gradient(to right, #a78bfa, #c084fc, #d8b4fe);
+            --gradient-emerald: linear-gradient(to right, #10b981, #34d399, #6ee7b7);
+            --dark-bg: #0f172a;
+            --card-bg: rgba(30, 27, 75, 0.5);
+            --border-color: rgba(59, 130, 246, 0.2);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 30% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 70% 30%, rgba(167, 139, 250, 0.08) 0%, transparent 50%);
+            min-height: 100vh;
+        }
+        
+        /* Navigation Styles */
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 1rem 0;
+            transition: var(--transition);
+        }
+        
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 800;
+            font-size: 1.5rem;
+        }
+        
+        .logo-cyan {
+            background: var(--gradient-cyan);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .logo-purple {
+            background: var(--gradient-purple);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 0.9em;
+            margin-left: -0.25rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+        
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover {
+            color: #60a5fa;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-cyan);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .cart-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--gradient-cyan);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+        }
+        
+        .cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(6, 182, 212, 0.4);
+        }
+        
+        .cart-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #cbd5e1;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 2000;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+            z-index: -1;
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            right: -20%;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.1) 0%, transparent 60%);
+            z-index: -1;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #06b6d4, #3b82f6, #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+            max-width: 900px;
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-cyan);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 10px 25px rgba(6, 182, 212, 0.4);
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(6, 182, 212, 0.5);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(1px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: #60a5fa;
+            border: 2px solid rgba(96, 165, 250, 0.3);
+            padding: 1rem 2.5rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+        
+        .btn-secondary:hover {
+            border-color: #60a5fa;
+            background: rgba(96, 165, 250, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        .btn-secondary:active {
+            transform: translateY(1px);
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            animation: bounce 2s infinite;
+        }
+        
+        .scroll-indicator div {
+            width: 2rem;
+            height: 2rem;
+            border: 2px solid rgba(96, 165, 250, 0.5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .scroll-indicator div div {
+            width: 0.5rem;
+            height: 0.5rem;
+            background: #06b6d4;
+            border-radius: 50%;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.75rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: var(--gradient-purple);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .section-title p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        
+        /* Products Section */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+        
+        .product-card:hover {
+            border-color: rgba(96, 165, 250, 0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .product-img {
+            height: 16rem;
+            width: 100%;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+        
+        .product-content {
+            padding: 1.5rem;
+        }
+        
+        .product-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: #60a5fa;
+        }
+        
+        .product-desc {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .product-price {
+            font-size: 1.75rem;
+            font-weight: 800;
+            background: var(--gradient-cyan);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .add-to-cart {
+            background: var(--gradient-purple);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .add-to-cart:hover {
+            transform: scale(1.05);
+        }
+        
+        .add-to-cart:active {
+            transform: scale(0.95);
+        }
+        
+        /* Categories Section */
+        .categories-section {
+            background: rgba(15, 23, 42, 0.5);
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1.5rem;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        
+        .category-card {
+            background: var(--card-bg);
+            border-radius: 1.25rem;
+            padding: 1.75rem 1rem;
+            text-align: center;
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .category-card:hover {
+            border-color: rgba(167, 139, 250, 0.4);
+            transform: translateY(-5px);
+        }
+        
+        .category-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .category-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        /* About Section */
+        .about-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .about-content h2 {
+            font-size: 2.75rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-purple);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .about-content p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+        
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 1.25rem;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+        
+        .stat-number {
+            font-size: 2.25rem;
+            font-weight: 800;
+            background: var(--gradient-cyan);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        
+        .about-image {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 1.5rem;
+            height: 400px;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .about-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+        }
+        
+        .about-image div {
+            position: relative;
+            z-index: 10;
+        }
+        
+        .about-image div div:first-child {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .about-image h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .about-image p {
+            color: var(--text-secondary);
+            max-width: 300px;
+            margin: 0 auto;
+        }
+        
+        /* Contact Section */
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .contact-form {
+            background: var(--card-bg);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            backdrop-filter: blur(10px);
+            margin-bottom: 3rem;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 0.75rem;
+            padding: 1rem;
+            color: white;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #06b6d4;
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .info-card {
+            background: var(--card-bg);
+            border-radius: 1.25rem;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+        
+        .info-icon {
+            font-size: 3rem;
+            margin-bottom: 1.25rem;
+        }
+        
+        .info-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+        
+        .info-card p {
+            color: var(--text-secondary);
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(15, 23, 42, 0.9);
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 4rem 2rem 2rem;
+        }
+        
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--gradient-cyan);
+            border-radius: 1px;
+        }
+        
+        .footer-about p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(30, 41, 59, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: bold;
+        }
+        
+        .social-link:hover {
+            background: rgba(96, 165, 250, 0.2);
+            color: #60a5fa;
+            transform: translateY(-3px);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            display: block;
+            padding: 0.25rem 0;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2.5rem;
+            margin-top: 2.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+        
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .about-image {
+                height: 350px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(15, 23, 42, 0.95);
+                flex-direction: column;
+                padding: 2rem;
+                border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+            }
+            
+            .nav-links.show {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 0.75rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            section {
+                padding: 3.5rem 1.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.25rem;
+            }
+            
+            .products-grid, .categories-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .about-image {
+                height: 300px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.875rem;
+            }
+            
+            .product-price {
+                font-size: 1.5rem;
+            }
+            
+            .stat-number {
+                font-size: 1.875rem;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-cyan">ELITE</span>
+                <span class="logo-purple">CYBER SHOP</span>
+            </div>
+            <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#products">PRODUCTS</a></li>
+                <li><a href="#categories">CATEGORIES</a></li>
+                <li><a href="#about">ABOUT</a></li>
+                <li><a href="#contact">CONTACT</a></li>
+                <li><button class="cart-btn" id="cart-btn">🛒 Cart (<span id="cart-count">0</span>)</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1 class="animate-fadeInUp">UPGRADE YOUR DIGITAL EXISTENCE</h1>
+        <p class="animate-fadeInUp delay-1">Experience the future of computing with our cutting-edge cybernetic hardware and peripherals. Engineered for elite performance.</p>
+        <div class="btn-group">
+            <a href="#products" class="btn-primary animate-fadeInUp delay-2">SHOP NOW</a>
+            <a href="#categories" class="btn-secondary animate-fadeInUp delay-3">EXPLORE CATEGORIES</a>
+        </div>
+        <div class="scroll-indicator animate-fadeInUp delay-4">
+            <div>
+                <div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="products">
+        <div class="section-title">
+            <h2>FEATURED PRODUCTS</h2>
+            <p>Discover our premium selection of cybernetic hardware designed for maximum performance and immersive experiences.</p>
+        </div>
+        <div class="products-grid">
+            <div class="product-card animate-fadeInUp">
+                <img src="https://placehold.co/300x200/1e1b4b/ffffff?text=Quantum+Keyboard" alt="Quantum Gaming Keyboard" class="product-img">
+                <div class="product-content">
+                    <h3 class="product-title">Quantum Gaming Keyboard</h3>
+                    <p class="product-desc">Premium mechanical switches with customizable RGB lighting and programmable macros</p>
+                    <div class="product-footer">
+                        <div class="product-price">$129.99</div>
+                        <button class="add-to-cart" data-name="Quantum Gaming Keyboard">
+                            <span>🛒</span> ADD TO CART
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card animate-fadeInUp delay-1">
+                <img src="https://placehold.co/300x200/1e1b4b/ffffff?text=Neural+Headset" alt="Neural Interface Headset" class="product-img">
+                <div class="product-content">
+                    <h3 class="product-title">Neural Interface Headset</h3>
+                    <p class="product-desc">Immersive audio with brainwave synchronization technology for ultimate focus</p>
+                    <div class="product-footer">
+                        <div class="product-price">$249.99</div>
+                        <button class="add-to-cart" data-name="Neural Interface Headset">
+                            <span>🛒</span> ADD TO CART
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card animate-fadeInUp delay-2">
+                <img src="https://placehold.co/300x200/1e1b4b/ffffff?text=Cyber+Mouse" alt="Cybernetic Mouse Pro" class="product-img">
+                <div class="product-content">
+                    <h3 class="product-title">Cybernetic Mouse Pro</h3>
+                    <p class="product-desc">Ultra-precise optical sensor with adaptive grip technology and wireless charging</p>
+                    <div class="product-footer">
+                        <div class="product-price">$89.99</div>
+                        <button class="add-to-cart" data-name="Cybernetic Mouse Pro">
+                            <span>🛒</span> ADD TO CART
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card animate-fadeInUp delay-3">
+                <img src="https://placehold.co/300x200/1e1b4b/ffffff?text=Holo+Display" alt="Holographic Display" class="product-img">
+                <div class="product-content">
+                    <h3 class="product-title">Holographic Display</h3>
+                    <p class="product-desc">True 3D projection technology with gesture controls and eye-tracking capabilities</p>
+                    <div class="product-footer">
+                        <div class="product-price">$599.99</div>
+                        <button class="add-to-cart" data-name="Holographic Display">
+                            <span>🛒</span> ADD TO CART
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card animate-fadeInUp delay-4">
+                <img src="https://placehold.co/300x200/1e1b4b/ffffff?text=Bio+Chair" alt="Bio-Mechanical Chair" class="product-img">
+                <div class="product-content">
+                    <h3 class="product-title">Bio-Mechanical Chair</h3>
+                    <p class="product-desc">Ergonomic design with posture correction, temperature control, and neural feedback</p>
+                    <div class="product-footer">
+                        <div class="product-price">$349.99</div>
+                        <button class="add-to-cart" data-name="Bio-Mechanical Chair">
+                            <span>🛒</span> ADD TO CART
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card animate-fadeInUp delay-5">
+                <img src="https://placehold.co/300x200/1e1b4b/ffffff?text=Quantum+Drive" alt="Quantum Storage Drive" class="product-img">
+                <div class="product-content">
+                    <h3 class="product-title">Quantum Storage Drive</h3>
+                    <p class="product-desc">Petabyte storage capacity with instant data retrieval and quantum encryption</p>
+                    <div class="product-footer">
+                        <div class="product-price">$199.99</div>
+                        <button class="add-to-cart" data-name="Quantum Storage Drive">
+                            <span>🛒</span> ADD TO CART
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem;">
+            <button class="btn-primary" style="padding: 0.875rem 2.5rem;">VIEW ALL PRODUCTS</button>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section" id="categories">
+        <div class="section-title">
+            <h2>SHOP BY CATEGORY</h2>
+            <p>Find exactly what you need to enhance your digital setup with our specialized categories.</p>
+        </div>
+        <div class="categories-grid">
+            <div class="category-card animate-fadeInUp">
+                <div class="category-icon">🎮</div>
+                <div class="category-name">Peripherals</div>
+            </div>
+            <div class="category-card animate-fadeInUp delay-1">
+                <div class="category-icon">🎧</div>
+                <div class="category-name">Audio</div>
+            </div>
+            <div class="category-card animate-fadeInUp delay-2">
+                <div class="category-icon">🖥️</div>
+                <div class="category-name">Displays</div>
+            </div>
+            <div class="category-card animate-fadeInUp delay-3">
+                <div class="category-icon">🪑</div>
+                <div class="category-name">Furniture</div>
+            </div>
+            <div class="category-card animate-fadeInUp delay-4">
+                <div class="category-icon">💾</div>
+                <div class="category-name">Storage</div>
+            </div>
+            <div class="category-card animate-fadeInUp delay-5">
+                <div class="category-icon">🔌</div>
+                <div class="category-name">Accessories</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="about-container">
+            <div class="about-content animate-fadeInUp">
+                <h2>ABOUT ELITE CYBER SHOP</h2>
+                <p>Founded in 2023, Elite Cyber Shop has been at the forefront of revolutionizing digital experiences through cutting-edge hardware solutions. We partner with leading innovators to bring you the most advanced cybernetic technology available today.</p>
+                <p>Our mission is to bridge the gap between human potential and technological possibility. Every product in our catalog is meticulously selected for quality, performance, and innovation.</p>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">5K+</div>
+                        <div class="stat-label">Happy Customers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">250+</div>
+                        <div class="stat-label">Premium Products</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image animate-fadeInUp delay-1">
+                <div>
+                    <div>⚡</div>
+                    <h3>FUTURE-READY TECH</h3>
+                    <p>Experience the next evolution of computing with our curated selection of cybernetic hardware</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="categories-section" id="contact">
+        <div class="section-title">
+            <h2>GET IN TOUCH</h2>
+            <p>Have questions or need assistance? Our cyber-support team is ready to help you 24/7.</p>
+        </div>
+        <div class="contact-container">
+            <form class="contact-form" id="contact-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" class="form-control" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">SEND MESSAGE</button>
+            </form>
+            <div class="contact-info">
+                <div class="info-card animate-fadeInUp">
+                    <div class="info-icon">📍</div>
+                    <h3>Our Location</h3>
+                    <p>Neo-Tokyo Digital District, Level 7</p>
+                </div>
+                <div class="info-card animate-fadeInUp delay-1">
+                    <div class="info-icon">📧</div>
+                    <h3>Email Us</h3>
+                    <p>support@elitecybershop.net</p>
+                </div>
+                <div class="info-card animate-fadeInUp delay-2">
+                    <div class="info-icon">💬</div>
+                    <h3>Live Support</h3>
+                    <p>Available 24/7 in our cyber-portal</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col footer-about">
+                <div class="logo" style="margin-bottom: 1.5rem; font-size: 1.75rem;">
+                    <span class="logo-cyan">ELITE</span>
+                    <span class="logo-purple">CYBER SHOP</span>
+                </div>
+                <p>Redefining digital experiences through cutting-edge cybernetic technology and unparalleled customer service.</p>
+                <div class="social-links" style="margin-top: 1.5rem;">
+                    <a href="#" class="social-link" aria-label="Facebook">f</a>
+                    <a href="#" class="social-link" aria-label="Twitter">t</a>
+                    <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+                    <a href="#" class="social-link" aria-label="Instagram">ig</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>QUICK LINKS</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>SHOPPING</h3>
+                <ul class="footer-links">
+                    <li><a href="#">New Arrivals</a></li>
+                    <li><a href="#">Best Sellers</a></li>
+                    <li><a href="#">Special Offers</a></li>
+                    <li><a href="#">Pre-orders</a></li>
+                    <li><a href="#">Clearance</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>SUPPORT</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Returns & Refunds</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2026 Elite Cyber Shop. All rights reserved. Engineered for the digital frontier.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const navLinks = document.getElementById('nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('show');
+            const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true' || false;
+            mobileMenuBtn.setAttribute('aria-expanded', !isExpanded);
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('#nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('show');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+        
+        // Cart Functionality
+        const cartBtn = document.getElementById('cart-btn');
+        const cartCountEl = document.getElementById('cart-count');
+        let cartCount = 0;
+        
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                cartCount++;
+                cartCountEl.textContent = cartCount;
+                
+                // Show visual feedback
+                const originalText = this.innerHTML;
+                this.innerHTML = '<span>✓</span> ADDED!';
+                this.style.background = 'linear-gradient(to right, #10b981, #34d399)';
+                
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.style.background = '';
+                }, 1500);
+                
+                // Show notification
+                alert(`${this.getAttribute('data-name')} added to cart!`);
+            });
+        });
+        
+        // Form Submission
+        const contactForm = document.getElementById('contact-form');
+        
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            alert(`Thank you ${name}! We'll contact you soon at the provided email address.`);
+            
+            // Reset form
+            contactForm.reset();
+        });
+        
+        // Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Animation on scroll
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Initialize animations
+        document.querySelectorAll('.animate-fadeInUp').forEach(element => {
+            element.style.opacity = 0;
+            element.style.transform = 'translateY(30px)';
+            element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
